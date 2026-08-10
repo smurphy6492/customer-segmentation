@@ -1,0 +1,25 @@
+# Data — fetched by `make download`, never committed
+data/raw/
+data/processed/
+
+# Generated analysis artifacts — rebuilt by `make report`
+output/
+
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# Tooling caches
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Environment
+.env
