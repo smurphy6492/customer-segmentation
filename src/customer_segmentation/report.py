@@ -52,14 +52,20 @@ def build_report(output_path: Path | None = None) -> Path:
         }
         segments.append(seg)
 
-    # Load chart JSONs
+    # Load chart JSONs.
+    # dendrogram.json is deliberately absent. The elbow and silhouette already
+    # answer "how many clusters", and a truncated Ward dendrogram is hard to read
+    # (its x-axis is leaf counts, not customers) while pointing at 2-3 clusters
+    # rather than the 5 chosen. Section 2 states that tradeoff in prose instead.
+    # clustering.py still computes the linkage, so the chart can be reinstated by
+    # adding the entry back here AND a container in the template — do both or
+    # neither, or the render call orphans and throws in the browser.
     chart_files = {
         "radar": "radar.json",
         "pca": "pca_scatter.json",
         "segment-bars": "segment_bars.json",
         "elbow": "elbow.json",
         "silhouette": "silhouette.json",
-        "dendrogram": "dendrogram.json",
         "rfm": "rfm_distributions.json",
         "intervals": "interpurchase_distribution.json",
         "retention": "retention_curve.json",
